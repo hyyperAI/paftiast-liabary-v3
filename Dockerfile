@@ -12,7 +12,6 @@ RUN npm run build
 FROM node:20-alpine AS backend-deps
 WORKDIR /app/backend
 COPY backend/package.json backend/package-lock.json ./
-<<<<<<< HEAD
 # Includes devDependencies (ts-node, typescript, prisma), which the runtime needs.
 RUN npm ci --no-audit --no-fund
 COPY backend/prisma ./prisma
@@ -35,7 +34,6 @@ COPY backend/src ./src
 COPY backend/tsconfig.json ./tsconfig.json
 COPY backend/docker-entrypoint.sh ./docker-entrypoint.sh
 
-<<<<<<< HEAD
 # Built frontend, served by Express at /app/frontend/dist
 COPY --from=frontend-build /app/frontend/dist /app/frontend/dist
 
