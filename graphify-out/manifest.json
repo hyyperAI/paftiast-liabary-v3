@@ -11,12 +11,6 @@
     "ast_hash": "1f37d7ad1695b2f0922c294a37c6df89",
     "semantic_hash": "1f37d7ad1695b2f0922c294a37c6df89"
   },
-  ".claude/settings.local.json": {
-    "mtime": 1768021399.2364066,
-    "seen": 1797571412.3997784,
-    "ast_hash": "123a6399313a53d21601a97d74a63c57",
-    "semantic_hash": "123a6399313a53d21601a97d74a63c57"
-  },
   ".claude/tasks/complex_tasks/backend_implementation_plan.json": {
     "mtime": 1767989630.396462,
     "seen": 1797571412.39978,
@@ -112,18 +106,6 @@
     "seen": 1797571412.3997998,
     "ast_hash": "9f25be543868a9106240a0b59d7f2f1e",
     "semantic_hash": "9f25be543868a9106240a0b59d7f2f1e"
-  },
-  ".vite/deps/_metadata.json": {
-    "mtime": 1768026547.2894669,
-    "seen": 1797571412.399801,
-    "ast_hash": "f79b7235c151a018010ff2dbd97eed94",
-    "semantic_hash": "f79b7235c151a018010ff2dbd97eed94"
-  },
-  ".vite/deps/package.json": {
-    "mtime": 1768026547.2862153,
-    "seen": 1797571412.3998022,
-    "ast_hash": "d0707362e90f00edd12435e9d3b9d71c",
-    "semantic_hash": "d0707362e90f00edd12435e9d3b9d71c"
   },
   "backend/jest.config.js": {
     "mtime": 1767989770.3701131,

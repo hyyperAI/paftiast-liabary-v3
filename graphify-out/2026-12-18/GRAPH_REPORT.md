@@ -1,13 +1,13 @@
 # Graph Report - PAF-IAST_liabary -- v3 done  (2026-12-18)
 
 ## Corpus Check
-- 162 files · ~108,112 words
+- 162 files · ~108,389 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 5 file(s) not represented in the graph (top: (none) 3, .prisma 1, .bat 1)
 
 ## Summary
-- 1276 nodes · 1971 edges · 143 communities (97 shown, 46 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 25 edges (avg confidence: 0.86)
+- 1281 nodes · 1983 edges · 139 communities (93 shown, 46 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 28 edges (avg confidence: 0.86)
 - Token cost: 190,865 input · 6,449 output
 
 ## Community Hubs (Navigation)
@@ -15,13 +15,13 @@
 - Frontend App Routing
 - AdminDashboard.tsx
 - frontend_student_auth_removal.json
-- Registration Steps Spec
+- step1
 - componentsToModify
-- uiSpecification
+- GuestContext
 - dependencies
 - Backend TypeScript Config
 - Frontend App TS Config
-- Admin Dashboard & Tabs
+- guestUser
 - Frontend Dev Dependencies
 - BookingModal.tsx
 - Frontend Node TS Config
@@ -41,7 +41,7 @@
 - Time Slot Formatting
 - Design Tokens
 - API Client Modules
-- Calendar Logic
+- step2
 - API Test Runner
 - MCP Configuration
 - Frontend npm Scripts
@@ -64,11 +64,11 @@
 - Booking Rules & Queue
 - Nodemon Dependency
 - Supertest Dependency
-- TS-Jest Dependency
+- step3
 - Express Types
 - Jest Types
 - Node Types
-- Supertest Types
+- step4
 - TypeScript Dependency
 - Analysis Flow Paths
 - UI Audit & Migration
@@ -121,7 +121,7 @@
 - AGENTS.md
 - Implementation Approach
 - Integration Points
-- dialog.tsx
+- ts-node@^10.9.2
 - alert-dialog.tsx
 - authController.ts
 - bookings.ts
@@ -134,19 +134,15 @@
 - 📞 Support
 - field.tsx
 - class-variance-authority
-- tailwindcss@^4.1.18
-- admin.ts
+- @types/jsonwebtoken@^9.0.5
+- react-day-picker
 - rooms.ts
 - middleware/auth.ts
 - AppError
-- GuestContext
-- guestData
+- shadcn@^4.24.1
 - seed.ts
 - alert.tsx
-- GuestForm
 - name
-- testing
-- @fontsource-variable/inter@^5.3.2
 - react-dom
 
 ## God Nodes (most connected - your core abstractions)
@@ -156,8 +152,8 @@
 4. `AdminDashboard()` - 28 edges
 5. `BookingModal()` - 24 edges
 6. `compilerOptions` - 22 edges
-7. `compilerOptions` - 21 edges
-8. `LoginPage()` - 21 edges
+7. `LoginPage()` - 21 edges
+8. `compilerOptions` - 21 edges
 9. `API Response Documentation - User Lifecycle Testing` - 20 edges
 10. `express` - 19 edges
 
@@ -183,39 +179,39 @@
 - **UI Modernization & Redesign** — trae_documents_gluestack_ui_redesign_plan, frontend_audit, frontend_migration_rules, superdesign_init_theme [EXTRACTED 0.95]
 - **Library Booking System Design & Architecture** — superdesign_design_system, superdesign_components, superdesign_layouts, superdesign_pages, superdesign_routes [EXTRACTED 1.00]
 
-## Communities (143 total, 46 thin omitted)
+## Communities (139 total, 46 thin omitted)
 
 ### Community 0 - "app.ts"
 Cohesion: 0.18
-Nodes (11): allowedOrigins, app, getQueueStatus(), errorHandler(), router, router, router, router (+3 more)
+Nodes (12): allowedOrigins, app, approveBooking(), rejectBooking(), getQueueStatus(), errorHandler(), router, router (+4 more)
 
 ### Community 1 - "Frontend App Routing"
-Cohesion: 0.06
-Nodes (62): @tanstack/react-query@^5.90.16, @testing-library/react@^16.3.3, App(), AppRoutes(), AdminRoute(), AdminRouteProps, CalendarProps, ErrorBoundary (+54 more)
+Cohesion: 0.05
+Nodes (65): App(), AppRoutes(), AdminRoute(), AdminRouteProps, Calendar(), getDateClassName(), isDateClickable(), isPastDate() (+57 more)
 
 ### Community 2 - "AdminDashboard.tsx"
-Cohesion: 0.18
-Nodes (15): Badge(), badgeVariants, DialogDescription(), Empty(), EmptyDescription(), EmptyHeader(), EmptyMedia(), emptyMediaVariants (+7 more)
+Cohesion: 0.13
+Nodes (20): Badge(), badgeVariants, Empty(), EmptyDescription(), EmptyHeader(), EmptyMedia(), emptyMediaVariants, EmptyTitle() (+12 more)
 
 ### Community 3 - "frontend_student_auth_removal.json"
-Cohesion: 0.25
-Nodes (7): accessibility, requirements, dependencies, components, packages, description, implementationName
+Cohesion: 0.17
+Nodes (11): accessibility, requirements, dependencies, components, packages, description, implementationName, testing (+3 more)
 
-### Community 4 - "Registration Steps Spec"
-Cohesion: 0.08
-Nodes (30): step1, step1, step2, step1, step2, step3, step4, description (+22 more)
+### Community 4 - "step1"
+Cohesion: 0.29
+Nodes (10): step1, step1, step1, description, fields, header, screen, url (+2 more)
 
 ### Community 5 - "componentsToModify"
 Cohesion: 0.07
 Nodes (28): changes, file, changes, file, changes, file, changes, file (+20 more)
 
-### Community 6 - "uiSpecification"
-Cohesion: 0.25
-Nodes (8): enabled, storage, trigger, uiSpecification, autosave, buttons, fields, layout
+### Community 6 - "GuestContext"
+Cohesion: 0.07
+Nodes (28): enabled, storage, trigger, componentsToCreate, GuestContext, GuestForm, file, localStorage (+20 more)
 
 ### Community 7 - "dependencies"
-Cohesion: 0.07
-Nodes (30): dependencies, autoprefixer@^10.4.23, class-variance-authority@^0.7.1, cn@^0.4.0, date-fns@^4.1.0, @hookform/resolvers@^5.2.2, lucide-react@^0.562.0, postcss@^8.5.6 (+22 more)
+Cohesion: 0.06
+Nodes (31): dependencies, @ark-ui/react@^5.39.2, autoprefixer@^10.4.23, class-variance-authority@^0.7.1, clsx@^2.1.1, cn@^0.4.0, @fontsource-variable/inter@^5.3.2, framer-motion@^12.25.0 (+23 more)
 
 ### Community 8 - "Backend TypeScript Config"
 Cohesion: 0.08
@@ -225,17 +221,17 @@ Nodes (23): compilerOptions, declaration, declarationMap, emitDecoratorMetadata,
 Cohesion: 0.08
 Nodes (23): compilerOptions, allowImportingTsExtensions, baseUrl, erasableSyntaxOnly, jsx, lib, module, moduleDetection (+15 more)
 
-### Community 10 - "Admin Dashboard & Tabs"
-Cohesion: 0.35
-Nodes (6): Tabs(), TabsContent(), TabsList(), tabsListVariants, TabsTrigger(), StudentDashboard()
+### Community 10 - "guestUser"
+Cohesion: 0.40
+Nodes (5): step2, behavior, uiFlow, authenticatedStudent, guestUser
 
 ### Community 11 - "Frontend Dev Dependencies"
-Cohesion: 0.09
-Nodes (21): devDependencies, happy-dom@^20.14.5, @tailwindcss/postcss@^4.1.18, @testing-library/jest-dom@^6.9.1, @testing-library/user-event@^14.6.7, @types/node@^24.10.1, @types/react@^19.2.5, @types/react-dom@^19.2.3 (+13 more)
+Cohesion: 0.08
+Nodes (23): devDependencies, happy-dom@^20.14.5, @tailwindcss/postcss@^4.1.18, @testing-library/jest-dom@^6.9.1, @testing-library/react@^16.3.3, @testing-library/user-event@^14.6.7, @types/node@^24.10.1, @types/react@^19.2.5 (+15 more)
 
 ### Community 12 - "BookingModal.tsx"
-Cohesion: 0.13
-Nodes (16): clsx@^2.1.1, BookingModal(), StudentFormData, studentFormSchema, InputProps, Label(), Select(), SelectContent() (+8 more)
+Cohesion: 0.11
+Nodes (25): BookingModal(), StudentFormData, studentFormSchema, SuccessDialog(), SuccessDialogProps, Dialog(), DialogContent(), DialogDescription() (+17 more)
 
 ### Community 13 - "Frontend Node TS Config"
 Cohesion: 0.10
@@ -243,19 +239,19 @@ Nodes (19): compilerOptions, allowImportingTsExtensions, erasableSyntaxOnly, lib
 
 ### Community 14 - "frontend/package.json"
 Cohesion: 0.10
-Nodes (20): @ark-ui/react@^5.39.2, axios@^1.13.2, framer-motion@^12.25.0, @radix-ui/react-dialog@^1.1.15, @radix-ui/react-dropdown-menu@^2.1.16, @radix-ui/react-popover@^1.1.15, @radix-ui/react-slot@^1.2.4, shadcn@^4.24.1 (+12 more)
+Nodes (20): axios@^1.13.2, date-fns@^4.1.0, @radix-ui/react-dropdown-menu@^2.1.16, @radix-ui/react-label@^2.1.8, @radix-ui/react-select@^2.2.6, tailwind-merge@^3.4.0, tailwindcss@^4.1.18, tw-animate-css@^1.5.0 (+12 more)
 
 ### Community 15 - "Simple Tasks Spec"
 Cohesion: 0.12
 Nodes (15): components, dependencies, description, page, preservedFromExisting, replacedFromSource, sharedLogic, {{sharedModule1}} (+7 more)
 
 ### Community 16 - "Booking Types & Time Slots"
-Cohesion: 0.15
-Nodes (15): 6. `src/types/api.ts`, BookingModalProps, TimeSlotGridProps, ApiResponse, AuthResponse, Booking, BookingFormData, LoginCredentials (+7 more)
+Cohesion: 0.13
+Nodes (18): 6. `src/types/api.ts`, react-hot-toast@^2.6.0, BookingModalProps, TimeSlotGridProps, rooms, ApiResponse, AuthResponse, Booking (+10 more)
 
 ### Community 17 - "Backend Dev Dependencies"
 Cohesion: 0.15
-Nodes (13): devDependencies, jest@^29.7.0, prisma@^5.7.1, ts-node@^10.9.2, @types/bcryptjs@^2.4.6, @types/cors@^2.8.17, @types/jsonwebtoken@^9.0.5, jest (+5 more)
+Nodes (13): devDependencies, jest@^29.7.0, prisma@^5.7.1, ts-jest@^29.1.1, @types/bcryptjs@^2.4.6, @types/cors@^2.8.17, @types/supertest@^2.0.16, jest (+5 more)
 
 ### Community 18 - "ESLint Configuration"
 Cohesion: 0.15
@@ -282,8 +278,8 @@ Cohesion: 0.20
 Nodes (9): author, description, keywords, license, main, name, prisma, seed (+1 more)
 
 ### Community 24 - "Backend Dependencies"
-Cohesion: 0.20
-Nodes (10): dependencies, cors@^2.8.5, dotenv@^16.3.1, express@^4.18.2, jsonwebtoken@^9.0.2, zod@^3.22.4, zod, cors (+2 more)
+Cohesion: 0.18
+Nodes (11): dependencies, bcryptjs@^2.4.3, cors@^2.8.5, dotenv@^16.3.1, express@^4.18.2, jsonwebtoken@^9.0.2, zod@^3.22.4, zod (+3 more)
 
 ### Community 25 - "App Structure Spec"
 Cohesion: 0.20
@@ -298,16 +294,16 @@ Cohesion: 0.24
 Nodes (3): TimeSlotGrid(), convertSingleTime(), convertTo12Hour()
 
 ### Community 28 - "Design Tokens"
-Cohesion: 0.14
-Nodes (10): @vitejs/plugin-react@^5.1.1, vitest@^4.1.11, css, __dirname, __filename, RADIUS_TOKENS, SEMANTIC_TOKENS, STATUS_TOKENS (+2 more)
+Cohesion: 0.15
+Nodes (8): @vitejs/plugin-react@^5.1.1, css, __dirname, __filename, RADIUS_TOKENS, SEMANTIC_TOKENS, STATUS_TOKENS, @vitejs/plugin-react
 
 ### Community 29 - "API Client Modules"
-Cohesion: 0.22
-Nodes (7): admin, apiClient, AuthError, bookings, queue, rooms, students
+Cohesion: 0.25
+Nodes (6): admin, apiClient, AuthError, bookings, queue, students
 
-### Community 30 - "Calendar Logic"
-Cohesion: 0.36
-Nodes (5): Calendar(), getDateClassName(), isDateClickable(), isPastDate(), isWeekend()
+### Community 30 - "step2"
+Cohesion: 0.40
+Nodes (5): step2, description, header, screen, trigger
 
 ### Community 31 - "API Test Runner"
 Cohesion: 0.52
@@ -380,6 +376,14 @@ Nodes (3): UI Components Specification, Pages Dependency Tree, Routes Configurat
 ### Community 50 - "Booking Rules & Queue"
 Cohesion: 0.67
 Nodes (3): API Endpoints, FIFO Queue System, One Booking Per Day Rule
+
+### Community 53 - "step3"
+Cohesion: 0.40
+Nodes (5): step3, dataSource, description, screen, trigger
+
+### Community 57 - "step4"
+Cohesion: 0.40
+Nodes (5): step4, action, message, next, trigger
 
 ### Community 87 - "Step-by-Step Procedure: Uncomment Authentication Tokens"
 Cohesion: 0.07
@@ -481,10 +485,6 @@ Nodes (3): Create (Only if necessary), Implementation Approach, Reuse (Preferred
 Cohesion: 0.67
 Nodes (3): Dependencies, Impact Assessment, Integration Points
 
-### Community 114 - "dialog.tsx"
-Cohesion: 0.28
-Nodes (9): SuccessDialog(), SuccessDialogProps, Dialog(), DialogContent(), DialogFooter(), DialogHeader(), DialogOverlay(), DialogPortal() (+1 more)
-
 ### Community 115 - "alert-dialog.tsx"
 Cohesion: 0.18
 Nodes (5): AlertDialogAction(), AlertDialogCancel(), AlertDialogContent(), AlertDialogOverlay(), AlertDialogPortal()
@@ -502,8 +502,8 @@ Cohesion: 0.22
 Nodes (3): SheetContent(), SheetOverlay(), SheetPortal()
 
 ### Community 119 - "students.ts"
-Cohesion: 0.33
-Nodes (6): getStudentById(), getStudentMembers(), getStudents(), getStudentMembersSchema, getStudentSchema, getStudentsSchema
+Cohesion: 0.27
+Nodes (8): prisma, getStudentById(), getStudentMembers(), getStudents(), router, getStudentMembersSchema, getStudentSchema, getStudentsSchema
 
 ### Community 120 - "📋 Testing Flow"
 Cohesion: 0.67
@@ -533,13 +533,9 @@ Nodes (3): FieldSeparator(), fieldVariants, Separator()
 Cohesion: 0.33
 Nodes (5): ToggleGroupContext, ToggleGroupItem(), Toggle(), toggleVariants, class-variance-authority
 
-### Community 129 - "admin.ts"
-Cohesion: 0.39
-Nodes (5): @prisma/client@^5.7.1, prisma, approveBooking(), rejectBooking(), @prisma/client
-
 ### Community 130 - "rooms.ts"
-Cohesion: 0.43
-Nodes (5): getRoomAvailability(), getRoomById(), getRooms(), getRoomAvailabilitySchema, getRoomsSchema
+Cohesion: 0.28
+Nodes (10): ensureSlotsExist(), getRoomAvailability(), getRoomById(), getRooms(), nextDay(), ROOM_NUMBERS, startOfDay(), TIME_SLOTS (+2 more)
 
 ### Community 131 - "middleware/auth.ts"
 Cohesion: 0.36
@@ -549,49 +545,33 @@ Nodes (5): authenticate(), Express, Request, JWTPayload, verifyToken()
 Cohesion: 0.46
 Nodes (4): authorize(), validate(), AppError, errorCodes
 
-### Community 133 - "GuestContext"
-Cohesion: 0.25
-Nodes (8): GuestContext, file, localStorage, methods, purpose, clearOn, key, persist
-
-### Community 134 - "guestData"
-Cohesion: 0.25
-Nodes (8): stateStructure, email, name, phoneNumber, registrationNo, semester, guestData, isGuest
-
 ### Community 136 - "seed.ts"
-Cohesion: 0.40
-Nodes (5): bcryptjs@^2.4.3, getNext3WorkingDays(), main(), prisma, bcryptjs
-
-### Community 138 - "GuestForm"
-Cohesion: 0.50
-Nodes (4): componentsToCreate, GuestForm, file, purpose
+Cohesion: 0.33
+Nodes (6): @prisma/client@^5.7.1, getNext3WorkingDays(), main(), prisma, bcryptjs, @prisma/client
 
 ### Community 139 - "name"
 Cohesion: 0.50
 Nodes (4): message, minWords, pattern, name
 
-### Community 140 - "testing"
-Cohesion: 0.50
-Nodes (4): testing, edgeCases, integrationTests, uiTests
-
 ## Knowledge Gaps
-- **43 isolated node(s):** `npx`, `mcp-remote`, `cmd`, `@playwright/mcp`, `Members Table` (+38 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 700 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **43 isolated node(s):** `cmd`, `npx`, `mcp-remote`, `@playwright/mcp`, `Members Table` (+38 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 702 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **46 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `express` connect `app.ts` to `admin.ts`, `rooms.ts`, `middleware/auth.ts`, `AppError`, `authController.ts`, `bookings.ts`, `students.ts`, `Root Package Config`, `Backend Dependencies`?**
+- **Why does `express` connect `app.ts` to `rooms.ts`, `middleware/auth.ts`, `AppError`, `authController.ts`, `bookings.ts`, `students.ts`, `Root Package Config`, `Backend Dependencies`?**
   _High betweenness centrality (0.051) - this node is a cross-community bridge._
-- **What connects `npx`, `mcp-remote`, `cmd` to the rest of the system?**
+- **What connects `cmd`, `npx`, `mcp-remote` to the rest of the system?**
   _43 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Frontend App Routing` be split into smaller, more focused modules?**
-  _Cohesion score 0.058678611422172455 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `react` to `table.tsx`, `Frontend App Routing`, `dropdown-menu.tsx`, `AdminDashboard.tsx`, `dependencies`, `popover.tsx`, `alert.tsx`, `Admin Dashboard & Tabs`, `BookingModal.tsx`, `frontend/package.json`, `dialog.tsx`, `alert-dialog.tsx`, `sheet.tsx`, `field.tsx`, `class-variance-authority`?**
-  _High betweenness centrality (0.036) - this node is a cross-community bridge._
-- **Should `Registration Steps Spec` be split into smaller, more focused modules?**
-  _Cohesion score 0.08045977011494253 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05358182877111241 - nodes in this community are weakly interconnected._
+- **Why does `react` connect `react` to `table.tsx`, `Frontend App Routing`, `dropdown-menu.tsx`, `AdminDashboard.tsx`, `dependencies`, `popover.tsx`, `alert.tsx`, `BookingModal.tsx`, `frontend/package.json`, `Booking Types & Time Slots`, `alert-dialog.tsx`, `sheet.tsx`, `field.tsx`, `class-variance-authority`?**
+  _High betweenness centrality (0.049) - this node is a cross-community bridge._
+- **Should `AdminDashboard.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.1310344827586207 - nodes in this community are weakly interconnected._
 - **Why does `Booking` connect `Booking Types & Time Slots` to `AdminDashboard.tsx`?**
-  _High betweenness centrality (0.028) - this node is a cross-community bridge._
+  _High betweenness centrality (0.023) - this node is a cross-community bridge._
 - **Should `componentsToModify` be split into smaller, more focused modules?**
   _Cohesion score 0.07142857142857142 - nodes in this community are weakly interconnected._
