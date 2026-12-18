@@ -1,6 +1,43 @@
-NODE_ENV=production
-PORT=3005
-DATABASE_URL=file:/data/prod.db
-JWT_SECRET=put-a-long-random-secret-here
-JWT_EXPIRATION=7d
-CORS_ORIGIN=http://10.0.60.232:8080
+# syntax=docker/dockerfile:1
+
+# ---------- 1. Build the frontend (Vite SPA) ----------
+FROM node:20-alpine AS frontend-build
+WORKDIR /app/frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY frontend/ ./
+RUN npm run build
+
+# ---------- 2. Install backend deps + generate Prisma client ----------
+FROM node:20-alpine AS backend-deps
+WORKDIR /app/backend
+COPY backend/package.json backend/package-lock.json ./
+<<<<<<< HEAD
+# Includes devDependencies (ts-node, typescript, prisma), which the runtime needs.
+RUN npm ci --no-audit --no-fund
+COPY backend/prisma ./prisma
+RUN npx prisma generate
+
+# ---------- 3. Runtime image ----------
+FROM node:20-alpine AS runtime
+ENV NODE_ENV=production
+ENV PORT=3005
+ENV DATABASE_URL=file:/data/prod.db
+ENV CORS_ORIGIN=https://your-app.easypanel.host
+ENV JWT_SECRET=your-super-secret-jwt-key-change-in-easypanel
+
+WORKDIR /app/backend
+
+COPY --from=backend-deps /app/backend/package.json ./
+COPY --from=backend-deps /app/backend/node_modules ./node_modules
+COPY --from=backend-deps /app/backend/prisma ./prisma
+COPY backend/src ./src
+COPY backend/tsconfig.json ./tsconfig.json
+COPY backend/docker-entrypoint.sh ./docker-entrypoint.sh
+
+<<<<<<< HEAD
+# Built frontend, served by Express at /app/frontend/dist
+COPY --from=frontend-build /app/frontend/dist /app/frontend/dist
+
+EXPOSE 3005
+CMD ["sh", "./docker-entrypoint.sh"]

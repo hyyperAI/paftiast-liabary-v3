@@ -1,0 +1,25 @@
+# Dependencies / build output (rebuilt inside the image)
+**/node_modules
+**/dist
+**/build
+**/coverage
+
+# Secrets - never bake local .env into the image
+**/.env
+**/.env.*
+
+# Local database files
+**/*.db
+**/*.db-journal
+
+# VCS and tooling
+.git
+.gitignore
+.claude
+.superdesign
+.trae
+graphify-out
+document
+system_docs
+start.bat
+**/*.log

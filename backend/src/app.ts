@@ -1,3 +1,5 @@
+import path from 'node:path';
+import fs from 'node:fs';
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
@@ -81,6 +83,19 @@ app.use('/api/v1/bookings', bookingRoutes);
 app.use('/api/v1/queue', queueRoutes);
 app.use('/api/v1/admin', adminRoutes);
 app.use('/api/v1/students', studentRoutes);
+
+// Serve the built frontend SPA (used in the single-service production deploy).
+// Harmless in development: the folder is absent, so this block is skipped and
+// Vite keeps serving the frontend.
+const frontendDist = path.join(__dirname, '../../frontend/dist');
+if (fs.existsSync(frontendDist)) {
+  app.use(express.static(frontendDist));
+
+  // Non-API routes fall back to index.html so client-side routing works on refresh.
+  app.get(/^\/(?!api|health).*/, (_req, res) => {
+    res.sendFile(path.join(frontendDist, 'index.html'));
+  });
+}
 
 // Global error handler (must be last)
 app.use(errorHandler);
