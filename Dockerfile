@@ -15,9 +15,8 @@ COPY backend/package.json backend/package-lock.json ./
 # Includes devDependencies (ts-node, typescript, prisma), which the runtime needs.
 RUN npm ci --no-audit --no-fund
 COPY backend/prisma ./prisma
-# Fix DNS resolution for Prisma binary download
-RUN echo "nameserver 8.8.8.8" > /etc/resolv.conf && \
-    npx prisma generate
+# Prisma client already generated locally (no internet download in Docker)
+RUN npx prisma generate
 
 # ---------- 3. Runtime image ----------
 FROM node:20 AS runtime
