@@ -9,7 +9,7 @@ COPY frontend/ ./
 RUN npm run build
 
 # ---------- 2. Install backend deps + generate Prisma client ----------
-FROM node:20-alpine AS backend-deps
+FROM node:20 AS backend-deps
 WORKDIR /app/backend
 COPY backend/package.json backend/package-lock.json ./
 # Includes devDependencies (ts-node, typescript, prisma), which the runtime needs.
