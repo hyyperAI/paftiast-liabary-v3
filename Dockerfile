@@ -18,7 +18,7 @@ COPY backend/prisma ./prisma
 RUN npx prisma generate
 
 # ---------- 3. Runtime image ----------
-FROM node:20-alpine AS runtime
+FROM node:20 AS runtime
 ENV NODE_ENV=production
 ENV PORT=3005
 ENV DATABASE_URL=file:/data/prod.db
