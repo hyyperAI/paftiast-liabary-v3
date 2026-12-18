@@ -138,10 +138,10 @@
     "semantic_hash": "01cfc86648d3f21f5327580bf65fe9e1"
   },
   "backend/src/app.ts": {
-    "mtime": 1768033418.4110298,
-    "seen": 1797571412.3998103,
-    "ast_hash": "1a621fd430a1f89dd2c8db0e9e44fd1b",
-    "semantic_hash": "1a621fd430a1f89dd2c8db0e9e44fd1b"
+    "mtime": 1797582018.182105,
+    "seen": 1797582264.8593767,
+    "ast_hash": "27e1dd381fd4d710cb889a76c96fbb9a",
+    "semantic_hash": ""
   },
   "backend/src/config/database.ts": {
     "mtime": 1767989795.5943203,
@@ -1113,6 +1113,12 @@
     "mtime": 1797572933.5103815,
     "seen": 1797573556.9421391,
     "ast_hash": "22246acacfd97518547c5295bb52e040",
+    "semantic_hash": ""
+  },
+  "backend/docker-entrypoint.sh": {
+    "mtime": 1797582217.8001623,
+    "seen": 1797582264.859355,
+    "ast_hash": "1153fc07bd37cc3c623b6f553a37a96d",
     "semantic_hash": ""
   },
   "backend/package-lock.json": {
