@@ -15,8 +15,7 @@ COPY backend/package.json backend/package-lock.json ./
 # Includes devDependencies (ts-node, typescript, prisma), which the runtime needs.
 RUN npm ci --no-audit --no-fund
 COPY backend/prisma ./prisma
-# Prisma client already generated locally (no internet download in Docker)
-RUN npx prisma generate
+# Prisma client already generated locally on host (no download in Docker)
 
 # ---------- 3. Runtime image ----------
 FROM node:20 AS runtime
@@ -30,6 +29,8 @@ WORKDIR /app/backend
 
 COPY --from=backend-deps /app/backend/package.json ./
 COPY --from=backend-deps /app/backend/node_modules ./node_modules
+# Copy pre-generated Prisma client files
+COPY --from=backend-deps /app/backend/node_modules/.prisma ./node_modules/.prisma
 COPY --from=backend-deps /app/backend/prisma ./prisma
 COPY backend/src ./src
 COPY backend/tsconfig.json ./tsconfig.json
